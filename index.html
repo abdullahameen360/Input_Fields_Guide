@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Fields</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="hero">
+        <nav>
+            <h1 class="Logo">Input Fields</h1>
+            <ul class="navlist">
+                <li><a href="#text">Text</a></li>
+                <li><a href="#email">Email</a></li>
+                <li><a href="#password">Password</a></li>
+                <li><a href="#numbers">Numbers</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <h1>Inputs</h1>
+            <p>A visual guide to HTML input fields</p>
+            <div class="btns">
+                <button class="button-20"><a href="#text">Text</a></button>
+                <button class="button-20"><a href="#email">Email</a></button>
+                <button class="button-20"><a href="#password">Password</a></button>
+                <button class="button-20"><a href="#numbers">Numbers</a></button>
+            </div>
+        </div>
+
+        <div class="waves">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,40 C360,120 1080,0 1440,80 L1440,120 L0,120 Z" fill="white" opacity="0.3" />
+            </svg>
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,20 C400,100 1000,10 1440,60 L1440,120 L0,120 Z" fill="white" opacity="0.5" />
+            </svg>
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,0 C360,100 1080,20 1440,60 L1440,120 L0,120 Z" fill="white" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- TEXT SECTION -->
+    <section class="section" id="text">
+        <div class="section-header">
+            <h2>Text Fields</h2>
+            <p>// input type="text"</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="cards-grid">
+
+            <!-- FULL NAME -->
+            <div class="card">
+                <span class="card-tag">type="text"</span>
+                <h3>Full Name</h3>
+                <p class="card-desc">Letters and spaces only. No numbers or special characters allowed.</p>
+                <div class="rules">
+                    <span class="rule">letters only</span>
+                    <span class="rule">min 3 chars</span>
+                    <span class="rule">no numbers</span>
+                </div>
+                <div class="field">
+                    <label>Full Name</label>
+                    <input type="text" id="fullname" placeholder="e.g. John Doe" oninput="validateFullName(this)">
+                    <div class="validation-msg" id="fullname-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-1')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-1')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-1')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-1"><code>&lt;input
+  type="text"
+  placeholder="Full Name"
+  minlength="3"
+  pattern="^[a-zA-Z\s]+"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-1"><code>input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-1"><code>function validate(el) {
+  const val = el.value;
+  if (!val) return clear(el);
+  if (val.length &lt; 3)
+    return setInvalid(el, 'Min 3 chars');
+  if (!/^[a-zA-Z\s]+$/.test(val))
+    return setInvalid(el, 'Letters only');
+  setValid(el, 'Looks good!');
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- USERNAME -->
+            <div class="card">
+                <span class="card-tag">type="text"</span>
+                <h3>Username</h3>
+                <p class="card-desc">Letters, numbers and underscores only. No spaces allowed.</p>
+                <div class="rules">
+                    <span class="rule">letters + numbers</span>
+                    <span class="rule">underscore ok</span>
+                    <span class="rule">no spaces</span>
+                    <span class="rule">3–20 chars</span>
+                </div>
+                <div class="field">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="e.g. john_doe99" oninput="validateUsername(this)">
+                    <div class="validation-msg" id="username-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-2')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-2')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-2')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-2"><code>&lt;input
+  type="text"
+  placeholder="Username"
+  minlength="3"
+  maxlength="20"
+  pattern="^[a-zA-Z0-9_]+"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-2"><code>input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-2"><code>function validate(el) {
+  const val = el.value;
+  if (!val) return clear(el);
+  if (val.length &lt; 3)
+    return setInvalid(el, 'Min 3 chars');
+  if (val.length > 20)
+    return setInvalid(el, 'Max 20 chars');
+  if (!/^[a-zA-Z0-9_]+$/.test(val))
+    return setInvalid(el, 'No spaces allowed');
+  setValid(el, 'Username available!');
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- BIO -->
+            <div class="card">
+                <span class="card-tag">textarea</span>
+                <h3>Bio / About</h3>
+                <p class="card-desc">Multi-line text with a live character counter and limit.</p>
+                <div class="rules">
+                    <span class="rule">min 10 chars</span>
+                    <span class="rule">max 150 chars</span>
+                    <span class="rule">any text</span>
+                </div>
+                <div class="field">
+                    <label>Bio <span id="bio-count" style="float:right; color:#aaa; font-size:10px; text-transform:none; letter-spacing:0;">0 / 150</span></label>
+                    <textarea id="bio" placeholder="Tell us about yourself…" oninput="validateBio(this)" rows="3"></textarea>
+                    <div class="validation-msg" id="bio-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-3')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-3')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-3')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-3"><code>&lt;textarea
+  placeholder="Tell us about yourself…"
+  minlength="10"
+  maxlength="150"
+  rows="3"
+  required
+&gt;&lt;/textarea&gt;</code></pre>
+                    <pre class="code-block" id="css-3"><code>textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  resize: vertical;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+textarea.valid { border-color: #22c55e; }
+textarea.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-3"><code>function validate(el) {
+  const len = el.value.length;
+  counter.textContent = len + ' / 150';
+  if (!el.value) return clear(el);
+  if (len &lt; 10)
+    return setInvalid(el, 'Min 10 chars');
+  setValid(el, 'Looking good!');
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="card">
+                <span class="card-tag">type="search"</span>
+                <h3>Search</h3>
+                <p class="card-desc">Live feedback on every keystroke. Minimum 2 characters to search.</p>
+                <div class="rules">
+                    <span class="rule">min 2 chars</span>
+                    <span class="rule">live feedback</span>
+                    <span class="rule">any text</span>
+                </div>
+                <div class="field">
+                    <label>Search</label>
+                    <input type="search" id="search" placeholder="Search anything…" oninput="validateSearch(this)">
+                    <div class="validation-msg" id="search-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-4')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-4')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-4')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-4"><code>&lt;input
+  type="search"
+  placeholder="Search anything…"
+  minlength="2"
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-4"><code>input[type="search"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-4"><code>function validate(el) {
+  const val = el.value;
+  if (!val) return clear(el);
+  if (val.length &lt; 2)
+    return setInvalid(el, 'Min 2 chars');
+  setValid(el, 'Searching: "' + val + '"');
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="card">
+                <span class="card-tag">type="text"</span>
+                <h3>Address</h3>
+                <p class="card-desc">Letters, numbers, spaces, commas, dots and hyphens allowed.</p>
+                <div class="rules">
+                    <span class="rule">letters + numbers</span>
+                    <span class="rule">commas ok</span>
+                    <span class="rule">min 10 chars</span>
+                </div>
+                <div class="field">
+                    <label>Address</label>
+                    <input type="text" id="address" placeholder="e.g. 123 Main St, New York" oninput="validateAddress(this)">
+                    <div class="validation-msg" id="address-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-5')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-5')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-5')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-5"><code>&lt;input
+  type="text"
+  placeholder="123 Main St, City"
+  minlength="10"
+  pattern="^[a-zA-Z0-9\s,.\-]+"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-5"><code>input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-5"><code>function validate(el) {
+  const val = el.value;
+  if (!val) return clear(el);
+  if (val.length &lt; 10)
+    return setInvalid(el, 'Enter full address');
+  if (!/^[a-zA-Z0-9\s,.\-]+$/.test(val))
+    return setInvalid(el, 'Invalid characters');
+  setValid(el, 'Address accepted');
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- PROMO CODE -->
+            <div class="card">
+                <span class="card-tag">type="text"</span>
+                <h3>Promo Code</h3>
+                <p class="card-desc">Auto-uppercased. Exactly 8 alphanumeric characters. No symbols.</p>
+                <div class="rules">
+                    <span class="rule">uppercase only</span>
+                    <span class="rule">exactly 8 chars</span>
+                    <span class="rule">no symbols</span>
+                </div>
+                <div class="field">
+                    <label>Promo Code</label>
+                    <input type="text" id="promo" placeholder="e.g. SAVE2024" maxlength="8" oninput="validatePromo(this)">
+                    <div class="validation-msg" id="promo-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-6')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-6')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-6')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-6"><code>&lt;input
+  type="text"
+  placeholder="SAVE2024"
+  maxlength="8"
+  pattern="^[A-Z0-9]{8}"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-6"><code>input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-6"><code>function validate(el) {
+  el.value = el.value.toUpperCase();
+  const val = el.value;
+  if (!val) return clear(el);
+  if (!/^[A-Z0-9]+$/.test(val))
+    return setInvalid(el, 'Letters & numbers only');
+  if (val.length &lt; 8)
+    return setInvalid(el,
+      (8 - val.length) + ' more chars needed');
+  setValid(el, 'Code applied! 🎉');
+}</code></pre>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EMAIL SECTION -->
+    <section class="section" id="email">
+        <div class="section-header">
+            <h2>Email Fields</h2>
+            <p>// input type="email"</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="cards-grid">
+
+            <!-- BASIC EMAIL -->
+            <div class="card">
+                <span class="card-tag">type="email"</span>
+                <h3>Email Address</h3>
+                <p class="card-desc">Validates email format automatically. Must contain @ and a domain.</p>
+                <div class="rules">
+                    <span class="rule">must have @</span>
+                    <span class="rule">valid domain</span>
+                    <span class="rule">no spaces</span>
+                </div>
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" id="email" placeholder="e.g. user@example.com" oninput="validateEmail(this)">
+                    <div class="validation-msg" id="email-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-7')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-7')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-7')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-7"><code>&lt;input
+  type="email"
+  placeholder="user@example.com"
+  autocomplete="email"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-7"><code>input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-7"><code>function validate(el) {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!el.value) return clear(el);
+  re.test(el.value)
+    ? setValid(el, 'Valid email')
+    : setInvalid(el, 'Must match user@domain.tld');
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- CONFIRM EMAIL -->
+            <div class="card">
+                <span class="card-tag">type="email"</span>
+                <h3>Confirm Email</h3>
+                <p class="card-desc">Two email fields that must match. Common in registration forms.</p>
+                <div class="rules">
+                    <span class="rule">must match</span>
+                    <span class="rule">valid format</span>
+                </div>
+                <div class="field">
+                    <label>Email</label>
+                    <input type="email" id="email-orig" placeholder="user@example.com" oninput="validateConfirmEmail()">
+                    <div class="validation-msg" id="email-orig-msg"></div>
+                </div>
+                <div class="field">
+                    <label>Confirm Email</label>
+                    <input type="email" id="email-confirm" placeholder="Repeat your email" oninput="validateConfirmEmail()">
+                    <div class="validation-msg" id="email-confirm-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-8')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-8')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-8')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-8"><code>&lt;input type="email" id="email" /&gt;
+&lt;input type="email" id="confirm" /&gt;</code></pre>
+                    <pre class="code-block" id="css-8"><code>input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-8"><code>function validate() {
+  const a = document.getElementById('email');
+  const b = document.getElementById('confirm');
+  if (a.value && b.value) {
+    a.value === b.value
+      ? setValid(b, 'Emails match!')
+      : setInvalid(b, 'Emails do not match');
+  }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- WORK EMAIL -->
+            <div class="card">
+                <span class="card-tag">type="email"</span>
+                <h3>Work Email</h3>
+                <p class="card-desc">Rejects free providers like Gmail, Yahoo, Hotmail. Business only.</p>
+                <div class="rules">
+                    <span class="rule">no gmail</span>
+                    <span class="rule">no yahoo</span>
+                    <span class="rule">business domain</span>
+                </div>
+                <div class="field">
+                    <label>Work Email</label>
+                    <input type="email" id="work-email" placeholder="you@company.com" oninput="validateWorkEmail(this)">
+                    <div class="validation-msg" id="work-email-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-9')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-9')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-9')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-9"><code>&lt;input
+  type="email"
+  placeholder="you@company.com"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-9"><code>input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-9"><code>const blocked = [
+  'gmail.com','yahoo.com',
+  'hotmail.com','outlook.com'
+];
+function validate(el) {
+  const domain = el.value.split('@')[1];
+  if (!el.value) return clear(el);
+  if (blocked.includes(domain))
+    return setInvalid(el, 'Use a work email');
+  setValid(el, 'Work email accepted');
+}</code></pre>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="jsmain.js"></script>
+    <!-- PASSWORD SECTION -->
+    <section class="section" id="password">
+        <div class="section-header">
+            <h2>Password Fields</h2>
+            <p>// input type="password"</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="cards-grid">
+
+            <!-- BASIC PASSWORD -->
+            <div class="card">
+                <span class="card-tag">type="password"</span>
+                <h3>Password</h3>
+                <p class="card-desc">Masked input with strength meter. Min 8 chars, must include uppercase and number.</p>
+                <div class="rules">
+                    <span class="rule">min 8 chars</span>
+                    <span class="rule">1 uppercase</span>
+                    <span class="rule">1 number</span>
+                    <span class="rule">1 symbol</span>
+                </div>
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter password" oninput="validatePassword(this)">
+                    <div class="validation-msg" id="password-msg"></div>
+                    <div id="strength-bar-wrap" style="margin-top:8px; display:none;">
+                        <div style="height:4px; background:#e0e0e0; border-radius:2px;">
+                            <div id="strength-bar" style="height:100%; width:0%; border-radius:2px; transition: all 0.3s;"></div>
+                        </div>
+                        <div id="strength-label" style="font-family:'JetBrains Mono',monospace; font-size:10px; margin-top:4px; color:#aaa;"></div>
+                    </div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-10')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-10')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-10')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-10"><code>&lt;input
+  type="password"
+  minlength="8"
+  autocomplete="new-password"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-10"><code>input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-10"><code>function validate(el) {
+  const v = el.value;
+  let score = 0;
+  if (v.length >= 8) score++;
+  if (/[A-Z]/.test(v)) score++;
+  if (/[0-9]/.test(v)) score++;
+  if (/[^A-Za-z0-9]/.test(v)) score++;
+  const labels = ['Weak','Fair','Good','Strong'];
+  const colors = ['#ef4444','#f97316','#f9ca24','#22c55e'];
+  bar.style.width = (score * 25) + '%';
+  bar.style.background = colors[score-1];
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+            <div class="card">
+                <span class="card-tag">type="password"</span>
+                <h3>Confirm Password</h3>
+                <p class="card-desc">Two password fields that must match. Standard in signup forms.</p>
+                <div class="rules">
+                    <span class="rule">must match</span>
+                    <span class="rule">min 8 chars</span>
+                </div>
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" id="pwd1" placeholder="Enter password" oninput="validateConfirmPassword()">
+                    <div class="validation-msg" id="pwd1-msg"></div>
+                </div>
+                <div class="field">
+                    <label>Confirm Password</label>
+                    <input type="password" id="pwd2" placeholder="Repeat password" oninput="validateConfirmPassword()">
+                    <div class="validation-msg" id="pwd2-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-11')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-11')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-11')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-11"><code>&lt;input type="password" id="pwd" /&gt;
+&lt;input type="password" id="confirm" /&gt;</code></pre>
+                    <pre class="code-block" id="css-11"><code>input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-11"><code>function validate() {
+  const a = document.getElementById('pwd');
+  const b = document.getElementById('confirm');
+  if (a.value && b.value) {
+    a.value === b.value
+      ? setValid(b, 'Passwords match!')
+      : setInvalid(b, 'Passwords do not match');
+  }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- SHOW/HIDE PASSWORD -->
+            <div class="card">
+                <span class="card-tag">type="password"</span>
+                <h3>Show / Hide</h3>
+                <p class="card-desc">Toggle password visibility with a button. Improves user experience.</p>
+                <div class="rules">
+                    <span class="rule">toggle visible</span>
+                    <span class="rule">min 8 chars</span>
+                </div>
+                <div class="field">
+                    <label>Password</label>
+                    <div style="position:relative;">
+                        <input type="password" id="pwd-toggle" placeholder="Enter password" oninput="validateTogglePassword(this)" style="padding-right: 44px;">
+                        <button onclick="togglePasswordVisibility()" type="button" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; font-size:16px;" id="eye-btn">👁️</button>
+                    </div>
+                    <div class="validation-msg" id="pwd-toggle-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-12')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-12')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-12')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-12"><code>&lt;div style="position:relative"&gt;
+  &lt;input type="password" id="pwd" /&gt;
+  &lt;button onclick="toggle()"&gt;👁️&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+                    <pre class="code-block" id="css-12"><code>button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+}</code></pre>
+                    <pre class="code-block" id="js-12"><code>function toggle() {
+  const input = document.getElementById('pwd');
+  input.type === 'password'
+    ? input.type = 'text'
+    : input.type = 'password';
+}</code></pre>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- NUMBERS SECTION -->
+    <section class="section" id="numbers">
+        <div class="section-header">
+            <h2>Number Fields</h2>
+            <p>// input type="number" | type="tel"</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="cards-grid">
+
+            <!-- AGE -->
+            <div class="card">
+                <span class="card-tag">type="number"</span>
+                <h3>Age</h3>
+                <p class="card-desc">Numeric input with min/max bounds. Must be between 18 and 99.</p>
+                <div class="rules">
+                    <span class="rule">numbers only</span>
+                    <span class="rule">min 18</span>
+                    <span class="rule">max 99</span>
+                </div>
+                <div class="field">
+                    <label>Age</label>
+                    <input type="number" id="age" placeholder="e.g. 25" min="18" max="99" oninput="validateAge(this)">
+                    <div class="validation-msg" id="age-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-13')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-13')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-13')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-13"><code>&lt;input
+  type="number"
+  min="18"
+  max="99"
+  step="1"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-13"><code>input[type="number"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-13"><code>function validate(el) {
+  const v = +el.value;
+  if (!el.value) return clear(el);
+  if (v &lt; 18) return setInvalid(el, 'Must be 18+');
+  if (v > 99) return setInvalid(el, 'Max 99');
+  setValid(el, 'Age accepted');
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- PHONE -->
+            <div class="card">
+                <span class="card-tag">type="tel"</span>
+                <h3>Phone Number</h3>
+                <p class="card-desc">Auto-formats as you type. Accepts +, spaces, dashes and brackets.</p>
+                <div class="rules">
+                    <span class="rule">7–15 digits</span>
+                    <span class="rule">+ allowed</span>
+                    <span class="rule">dashes ok</span>
+                </div>
+                <div class="field">
+                    <label>Phone</label>
+                    <input type="tel" id="phone" placeholder="+1 (555) 000-0000" oninput="validatePhone(this)">
+                    <div class="validation-msg" id="phone-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-14')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-14')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-14')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-14"><code>&lt;input
+  type="tel"
+  pattern="[\+]?[0-9\s\-\(\)]{7,15}"
+  placeholder="+1 (555) 000-0000"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-14"><code>input[type="tel"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-14"><code>function validate(el) {
+  if (!el.value) return clear(el);
+  /^[\+]?[0-9\s\-\(\)]{7,15}$/.test(el.value)
+    ? setValid(el, 'Valid number')
+    : setInvalid(el, '7–15 digits only');
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- PRICE -->
+            <div class="card">
+                <span class="card-tag">type="number"</span>
+                <h3>Price</h3>
+                <p class="card-desc">Decimal numbers allowed. Must be positive. Max 2 decimal places.</p>
+                <div class="rules">
+                    <span class="rule">positive only</span>
+                    <span class="rule">2 decimals</span>
+                    <span class="rule">max 99999</span>
+                </div>
+                <div class="field">
+                    <label>Price ($)</label>
+                    <input type="number" id="price" placeholder="e.g. 29.99" min="0" max="99999" step="0.01" oninput="validatePrice(this)">
+                    <div class="validation-msg" id="price-msg"></div>
+                </div>
+                <div class="code-section">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="tab active" onclick="switchTab(this, 'html-15')">HTML</button>
+                            <button class="tab" onclick="switchTab(this, 'css-15')">CSS</button>
+                            <button class="tab" onclick="switchTab(this, 'js-15')">JS</button>
+                        </div>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+                    <pre class="code-block active" id="html-15"><code>&lt;input
+  type="number"
+  min="0"
+  max="99999"
+  step="0.01"
+  placeholder="0.00"
+  required
+/&gt;</code></pre>
+                    <pre class="code-block" id="css-15"><code>input[type="number"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  outline: none;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+input.valid { border-color: #22c55e; }
+input.invalid { border-color: #ef4444; }</code></pre>
+                    <pre class="code-block" id="js-15"><code>function validate(el) {
+  const v = +el.value;
+  if (!el.value) return clear(el);
+  if (v &lt; 0) return setInvalid(el, 'Must be positive');
+  if (v > 99999) return setInvalid(el, 'Too large');
+  const decimals = el.value.split('.')[1];
+  if (decimals && decimals.length > 2)
+    return setInvalid(el, 'Max 2 decimal places');
+  setValid(el, '$' + parseFloat(v).toFixed(2));
+}</code></pre>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</body>
+</html>

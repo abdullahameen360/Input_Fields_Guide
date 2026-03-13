@@ -1,0 +1,387 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f6fb;
+    color: #1a1a2e;
+}
+
+code, .label {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 50px;
+    background-color: rgb(40, 69, 214);
+    color: white;
+    padding: 16px 48px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navlist {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+li {
+    padding: 6px 14px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+li a {
+    color: white;
+    text-decoration: none;
+}
+
+li a:hover { opacity: 0.7; }
+
+.Logo {
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    background-color: rgb(40, 69, 214);
+    color: white;
+    position: relative;
+    
+}
+
+.hero-content {
+    text-align: center;
+    padding: 50px 20px 50px;
+}
+
+.hero-content h1 {
+    font-size: 72px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.hero-content p {
+    font-size: 17px;
+    opacity: 0.85;
+    margin-top: 12px;
+}
+
+/* HERO BUTTONS */
+.btns {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.button-20 {
+    appearance: none;
+    background-image: radial-gradient(100% 100% at 100% 0, #5adaff 0, #5468ff 100%);
+    border: 0;
+    border-radius: 50px;
+    box-shadow: rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, rgba(58, 65, 111, .5) 0 -3px 0 inset;
+    color: #fff;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    height: 40px;
+    width: 120px;
+    transition: box-shadow .15s, transform .15s;
+    user-select: none;
+}
+
+.button-20 a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.button-20:hover {
+    box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
+    transform: translateY(-2px);
+}
+
+.button-20:active {
+    box-shadow: #3c4fe0 0 3px 7px inset;
+    transform: translateY(2px);
+}
+
+/* WAVES */
+.waves {
+    position: relative;
+    height: 80px;
+    margin-top: 100px;
+}
+
+.waves svg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+}
+
+/* SECTION */
+.section {
+    padding: 40px 48px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-header {
+    margin-bottom: 28px;
+}
+
+.section-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.section-header p {
+    font-size: 13px;
+    color: #888;
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.section-divider {
+    width: 40px;
+    height: 3px;
+    background: rgb(40, 69, 214);
+    border-radius: 2px;
+    margin-top: 8px;
+}
+
+/* GRID */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+}
+
+/* CARD */
+.card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card-tag {
+    display: inline-block;
+    background-color: rgba(40, 69, 214, 0.1);
+    color: rgb(40, 69, 214);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 50px;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.card-desc {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 14px;
+    line-height: 1.6;
+}
+
+/* RULES */
+.rules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 14px;
+}
+
+.rule {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #f0f0f0;
+    color: #555;
+}
+
+/* FIELD */
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.field input {
+    width: 100%;
+    padding: 9px 13px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafafa;
+}
+
+.field input:focus {
+    border-color: rgb(40, 69, 214);
+    box-shadow: 0 0 0 3px rgba(40, 69, 214, 0.1);
+    background: white;
+}
+
+.field input.valid {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+.field input.invalid {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.validation-msg {
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+.validation-msg.ok { color: #22c55e; }
+.validation-msg.err { color: #ef4444; }
+
+/* CODE SECTION */
+.code-section {
+    margin-top: 16px;
+    border-top: 1.5px solid #f0f0f0;
+    padding-top: 14px;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.code-tabs {
+    display: flex;
+    gap: 4px;
+}
+
+.tab {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 50px;
+    border: 1.5px solid #e0e0e0;
+    background: transparent;
+    color: #aaa;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab.active {
+    border-color: rgb(40, 69, 214);
+    color: rgb(40, 69, 214);
+    background: rgba(40, 69, 214, 0.08);
+}
+
+.copy-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    padding: 3px 10px;
+    border-radius: 50px;
+    border: 1.5px solid rgb(40, 69, 214);
+    color: rgb(40, 69, 214);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.copy-btn:hover {
+    background: rgb(40, 69, 214);
+    color: white;
+}
+
+.code-block {
+    background: #f8f9ff;
+    border: 1.5px solid #e8ecff;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #444;
+    overflow-x: auto;
+    white-space: pre;
+    display: none;
+}
+
+.code-block.active {
+    display: block;
+}
+.field textarea {
+    width: 100%;
+    padding: 9px 13px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafafa;
+}
+
+.field textarea:focus {
+    border-color: rgb(40, 69, 214);
+    box-shadow: 0 0 0 3px rgba(40, 69, 214, 0.1);
+    background: white;
+}
+
+.field textarea.valid {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+}
+
+.field textarea.invalid {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+html {
+    scroll-behavior: smooth;
+}
