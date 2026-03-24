@@ -22,7 +22,7 @@ Just open `index.html` in your browser. No installation or dependencies needed.
 
 ## 🌐 Live Demo
 
-[View on GitHub Pages](https://abdullahameen360.github.io/Input_Feilds_Guide)
+[View on GitHub Pages](https://abdullahameen360.github.io/Input_Fields_Guide/)
 
 ## 🛠️ Built With
 
